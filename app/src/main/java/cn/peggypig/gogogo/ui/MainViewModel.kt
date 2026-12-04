@@ -13,6 +13,7 @@ import cn.peggypig.gogogo.data.AppConfig
 import cn.peggypig.gogogo.data.CertKind
 import cn.peggypig.gogogo.data.CertRepository
 import cn.peggypig.gogogo.data.CertSnapshot
+import cn.peggypig.gogogo.data.ExposeRule
 import cn.peggypig.gogogo.data.ForwardRule
 import cn.peggypig.gogogo.service.EngineService
 import java.io.File
@@ -61,6 +62,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun saveForwards(forwards: List<ForwardRule>) {
         saveConfig(config.value.copy(forwards = forwards))
+    }
+
+    fun saveExposes(exposes: List<ExposeRule>) {
+        saveConfig(config.value.copy(exposes = exposes))
+    }
+
+    fun saveAllowClients(clients: List<String>) {
+        saveConfig(config.value.copy(allowClients = clients))
     }
 
     fun startEngine() {

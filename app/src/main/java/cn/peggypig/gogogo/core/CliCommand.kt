@@ -51,6 +51,20 @@ object CliCommand {
                 add("--forward")
                 add(rule.cliArgument)
             }
+            config.exposes.forEach { rule ->
+                add("--expose")
+                add(rule.cliArgument)
+                rule.modeArgument?.let { modeArgument ->
+                    add("--expose-mode")
+                    add(modeArgument)
+                }
+            }
+            if (config.exposes.isNotEmpty()) {
+                config.allowClients.forEach { client ->
+                    add("--allow-client")
+                    add(client)
+                }
+            }
         }
     }
 }

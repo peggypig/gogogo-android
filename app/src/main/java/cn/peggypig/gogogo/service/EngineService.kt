@@ -23,6 +23,7 @@ class EngineService : Service() {
     private var observerJob: Job? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var forwardCount = 0
+    private var exposeCount = 0
     private var finishing = false
 
     override fun onCreate() {
@@ -60,6 +61,7 @@ class EngineService : Service() {
                 serviceScope.launch {
                     val config = gogogoApp.configRepository.current()
                     forwardCount = config.forwards.size
+                    exposeCount = config.exposes.size
                     updateNotification(gogogoApp.engineRuntime.status.value)
                     gogogoApp.engineRuntime.start(config)
                 }
@@ -117,7 +119,7 @@ class EngineService : Service() {
     }
 
     private fun startForegroundNow(status: EngineStatus) {
-        val notification = NotificationFactory.runningNotification(this, status, forwardCount)
+        val notification = NotificationFactory.runningNotification(this, status, forwardCount, exposeCount)
         startForeground(
             NotificationFactory.NOTIFICATION_STATUS,
             notification,
@@ -130,7 +132,7 @@ class EngineService : Service() {
         runCatching {
             NotificationManagerCompat.from(this).notify(
                 NotificationFactory.NOTIFICATION_STATUS,
-                NotificationFactory.runningNotification(this, status, forwardCount),
+                NotificationFactory.runningNotification(this, status, forwardCount, exposeCount),
             )
         }
     }

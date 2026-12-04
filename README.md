@@ -1,17 +1,20 @@
 # gogogo-android
 
-An Android front end for [gogogo](https://github.com/peggypig/gogogo) that only
-runs local port forwards.
+An Android front end for [gogogo](https://github.com/peggypig/gogogo) that runs
+local port forwards and exposes services running on the phone.
 
-Each rule listens on `127.0.0.1:<port>` and tunnels to
-`<client>/<service>` through your existing gogogo relay. The app bundles the
-official Go CLI as `libgogogo.so` and executes it in a foreground service.
+Forward rules listen on `127.0.0.1:<port>` and tunnel to `<client>/<service>`
+through your existing gogogo relay. Expose rules publish `<service>` on the
+relay so other clients can forward to `<this-client>/<service>`. The app
+bundles the official Go CLI as `libgogogo.so` and executes it in a foreground
+service.
 
 ## Scope
 
-- Local `--forward listen=target/service` rules only.
-- No VPN/TUN device, SOCKS5 proxy, UDP forwarding, transparent routing, or
-  `--expose` support.
+- Local `--forward listen=target/service` rules.
+- Named `--expose name=host:port` services with `--expose-mode` and
+  `--allow-client` restrictions.
+- No VPN/TUN device, SOCKS5 proxy, UDP forwarding, or transparent routing.
 - Android 14 (API 34) or newer, arm64 only.
 - Package name `cn.peggypig.gogogo`.
 

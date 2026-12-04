@@ -45,6 +45,7 @@ object NotificationFactory {
         context: Context,
         status: EngineStatus,
         forwardCount: Int,
+        exposeCount: Int,
     ): Notification {
         val contentIntent = contentIntent(context)
         val stopIntent = PendingIntent.getForegroundService(
@@ -58,8 +59,11 @@ object NotificationFactory {
             .setSmallIcon(R.drawable.ic_stat_gogogo)
             .setColor(ContextCompat.getColor(context, R.color.notification_accent))
             .setContentTitle(context.getString(R.string.notification_title))
-            .setContentText(statusText(context, status, forwardCount))
-            .setStyle(NotificationCompat.BigTextStyle().bigText(statusText(context, status, forwardCount)))
+            .setContentText(statusText(context, status, forwardCount, exposeCount))
+            .setStyle(
+                NotificationCompat.BigTextStyle()
+                    .bigText(statusText(context, status, forwardCount, exposeCount))
+            )
             .setContentIntent(contentIntent)
             .addAction(0, context.getString(R.string.notification_action_stop), stopIntent)
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
@@ -86,7 +90,12 @@ object NotificationFactory {
             .build()
     }
 
-    private fun statusText(context: Context, status: EngineStatus, forwardCount: Int): String {
+    private fun statusText(
+        context: Context,
+        status: EngineStatus,
+        forwardCount: Int,
+        exposeCount: Int,
+    ): String {
         return when (status.state) {
             EngineState.STARTING -> status.message.ifBlank {
                 context.getString(R.string.notification_state_starting)
@@ -99,6 +108,7 @@ object NotificationFactory {
             EngineState.CONNECTED -> context.getString(
                 R.string.notification_state_connected,
                 forwardCount,
+                exposeCount,
             )
 
             EngineState.RECONNECTING -> status.message.ifBlank {

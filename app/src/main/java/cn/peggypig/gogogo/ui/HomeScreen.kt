@@ -44,6 +44,7 @@ import cn.peggypig.gogogo.core.EngineState
 import cn.peggypig.gogogo.core.EngineStatus
 import cn.peggypig.gogogo.data.AppConfig
 import cn.peggypig.gogogo.data.CertSnapshot
+import cn.peggypig.gogogo.data.ExposeRule
 import cn.peggypig.gogogo.data.ForwardRule
 
 @Composable
@@ -56,6 +57,7 @@ fun HomeScreen(
     onStop: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenForwards: () -> Unit,
+    onOpenExposes: () -> Unit,
 ) {
     val configError = config.validate(LocalContext.current.resources)
     val running = status.state == EngineState.STARTING ||
@@ -86,6 +88,7 @@ fun HomeScreen(
                 certSnapshot = certSnapshot,
                 onOpenSettings = onOpenSettings,
                 onOpenForwards = onOpenForwards,
+                onOpenExposes = onOpenExposes,
             )
         }
 
@@ -100,6 +103,20 @@ fun HomeScreen(
             }
             items(config.forwards, key = { it.localPort }) { rule ->
                 ForwardSummary(rule)
+            }
+        }
+
+        if (config.exposes.isNotEmpty()) {
+            item {
+                Text(
+                    text = stringResource(R.string.home_exposes_title, config.exposes.size),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+            }
+            items(config.exposes, key = { it.serviceName }) { rule ->
+                ExposeSummary(rule)
             }
         }
     }
@@ -209,6 +226,7 @@ private fun ReadinessCard(
     certSnapshot: CertSnapshot,
     onOpenSettings: () -> Unit,
     onOpenForwards: () -> Unit,
+    onOpenExposes: () -> Unit,
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -239,8 +257,12 @@ private fun ReadinessCard(
                 },
             )
             CheckRow(
-                ok = config.forwards.isNotEmpty(),
-                text = stringResource(R.string.home_check_forwards, config.forwards.size),
+                ok = config.forwards.isNotEmpty() || config.exposes.isNotEmpty(),
+                text = stringResource(
+                    R.string.home_check_rules,
+                    config.forwards.size,
+                    config.exposes.size,
+                ),
             )
 
             if (configError != null) {
@@ -255,6 +277,9 @@ private fun ReadinessCard(
                     }
                     TextButton(onClick = onOpenForwards) {
                         Text(stringResource(R.string.home_open_forwards))
+                    }
+                    TextButton(onClick = onOpenExposes) {
+                        Text(stringResource(R.string.home_open_exposes))
                     }
                 }
             }
@@ -309,6 +334,26 @@ private fun ForwardSummary(rule: ForwardRule) {
             Spacer(Modifier.height(4.dp))
             Text(
                 text = "→ ${rule.targetClient}/${rule.targetService}",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontFamily = FontFamily.Monospace,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ExposeSummary(rule: ExposeRule) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = rule.serviceName,
+                style = MaterialTheme.typography.titleMedium,
+                fontFamily = FontFamily.Monospace,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = "→ ${rule.target} · ${rule.mode}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontFamily = FontFamily.Monospace,
