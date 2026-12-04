@@ -101,6 +101,29 @@ tasks.named("preBuild") {
     }
 }
 
+val releaseSigningEnv = listOf(
+    "ANDROID_KEYSTORE_FILE",
+    "ANDROID_KEYSTORE_PASSWORD",
+    "ANDROID_KEY_ALIAS",
+    "ANDROID_KEY_PASSWORD",
+)
+
+val validateReleaseSigning by tasks.registering {
+    doFirst {
+        val missing = releaseSigningEnv.filter { System.getenv(it).isNullOrBlank() }
+        if (missing.isNotEmpty()) {
+            throw GradleException(
+                "Release signing is not configured; missing environment variables: " +
+                    missing.joinToString(", ")
+            )
+        }
+    }
+}
+
+tasks.matching { it.name == "assembleRelease" }.configureEach {
+    dependsOn(validateReleaseSigning)
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
