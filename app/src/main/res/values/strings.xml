@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">gogogo</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_forwards">Forwards</string>
+    <string name="nav_logs">Logs</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="state_stopped">Stopped</string>
+    <string name="state_starting">Starting</string>
+    <string name="state_listening">Listening</string>
+    <string name="state_connected">Connected</string>
+    <string name="state_reconnecting">Reconnecting</string>
+    <string name="state_stopping">Stopping</string>
+    <string name="state_error">Error</string>
+
+    <string name="home_relay">Relay</string>
+    <string name="home_server_name">TLS name</string>
+    <string name="home_client_name">Client name</string>
+    <string name="home_resolved_ip">Resolved IP</string>
+    <string name="home_pid">PID</string>
+    <string name="home_last_exit">Last exit</string>
+    <string name="home_forwards_title">Local forwards (%1$d)</string>
+    <string name="home_stop">Stop</string>
+    <string name="home_start">Start</string>
+    <string name="home_checklist_title">Readiness</string>
+    <string name="home_check_connection">Relay and client name configured</string>
+    <string name="home_check_certificates_ok">Certificates ready</string>
+    <string name="home_check_certificates_missing">Certificates are missing or invalid</string>
+    <string name="home_check_forwards">Local forwards: %1$d</string>
+    <string name="home_open_settings">Open settings</string>
+    <string name="home_open_forwards">Open forwards</string>
+    <string name="value_not_set">Not set</string>
+    <string name="value_yes">Yes</string>
+    <string name="value_no">No</string>
+
+    <string name="forwards_title">Local forwards</string>
+    <string name="forwards_subtitle">127.0.0.1:port = client/service</string>
+    <string name="forwards_add">Add</string>
+    <string name="forwards_running_notice">Changes take effect after the service is restarted.</string>
+    <string name="forwards_empty_title">No local forwards</string>
+    <string name="forwards_empty_body">Add a rule such as 127.0.0.1:8080 → home/web.</string>
+    <string name="forwards_edit">Edit</string>
+    <string name="forwards_delete">Delete</string>
+    <string name="forwards_target_hint">The target is a client name and service name, not an IP address.</string>
+    <string name="forwards_dialog_add_title">Add forward</string>
+    <string name="forwards_dialog_edit_title">Edit forward</string>
+    <string name="forwards_local_port">Local port</string>
+    <string name="forwards_local_port_hint">1024–65535, listens on 127.0.0.1</string>
+    <string name="forwards_target_client">Target client</string>
+    <string name="forwards_target_client_hint">Client name that exposes the service</string>
+    <string name="forwards_target_service">Target service</string>
+    <string name="forwards_target_service_hint">Service name on the target client</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+
+    <string name="logs_title">Logs</string>
+    <string name="logs_count">%1$d entries in memory</string>
+    <string name="logs_copy">Copy</string>
+    <string name="logs_share">Share</string>
+    <string name="logs_filter_all">All</string>
+    <string name="logs_empty">No logs yet. Start the service to see relay and forward events.</string>
+    <string name="logs_clear">Clear logs</string>
+    <string name="logs_cleared">Logs cleared</string>
+    <string name="logs_copied">Logs copied to the clipboard</string>
+    <string name="logs_share_empty">There are no logs to share yet</string>
+    <string name="logs_share_title">gogogo logs</string>
+
+    <string name="settings_connection_title">Relay connection</string>
+    <string name="settings_connection_subtitle">The relay is resolved by Android; the CLI receives an IP address.</string>
+    <string name="settings_relay_host">Relay host</string>
+    <string name="settings_relay_host_hint">Hostname or IP address, without a port</string>
+    <string name="settings_relay_port">Relay port</string>
+    <string name="settings_server_name">Relay TLS name</string>
+    <string name="settings_server_name_hint">Certificate name of the relay. Leave blank to use the relay host.</string>
+    <string name="settings_client_name">Client name</string>
+    <string name="settings_client_name_hint">Must match the CN in the client certificate.</string>
+    <string name="settings_direct_title">Allow direct connections</string>
+    <string name="settings_direct_summary">When off, traffic always uses the relay. Restart required.</string>
+    <string name="settings_save_connection">Save connection</string>
+    <string name="settings_restart_hint">Changes are applied after stopping and starting the service.</string>
+    <string name="settings_certificates_title">Certificates</string>
+    <string name="settings_certificates_subtitle">Stored in app-private storage. Backups and device transfer are disabled.</string>
+    <string name="cert_client_cert">Client certificate</string>
+    <string name="cert_client_key">Client private key</string>
+    <string name="cert_ca">CA certificate</string>
+    <string name="cert_import">Import</string>
+    <string name="cert_delete">Delete</string>
+    <string name="cert_error">Cannot read: %1$s</string>
+    <string name="cert_expired">Expired on %1$s</string>
+    <string name="cert_valid_until">Valid until %1$s</string>
+    <string name="cert_fingerprint">SHA-256 %1$s</string>
+    <string name="cert_key_format">Format: %1$s</string>
+    <string name="cert_not_imported">Not imported</string>
+    <string name="settings_diagnostics_title">Diagnostics</string>
+    <string name="settings_diagnostics_subtitle">Check the bundled CLI and relay resolution.</string>
+    <string name="diagnostics_binary">Binary</string>
+    <string name="diagnostics_exists">Exists</string>
+    <string name="diagnostics_executable">Executable</string>
+    <string name="diagnostics_app_version">App</string>
+    <string name="diagnostics_run_version">Run version</string>
+    <string name="diagnostics_resolve_relay">Resolve relay</string>
+    <string name="diagnostics_battery_settings">Battery optimization settings</string>
+    <string name="diagnostics_relay_empty">Relay host is empty.</string>
+    <string name="settings_about_body">gogogo Android only performs local port forwarding. It does not create a VPN, TUN device, SOCKS proxy, or UDP forward. The bundled CLI is built from the open-source gogogo project.</string>
+
+    <string name="msg_config_saved">Configuration saved</string>
+    <string name="msg_start_failed">Unable to start service: %1$s</string>
+    <string name="msg_stop_failed">Unable to stop service: %1$s</string>
+    <string name="msg_cert_imported">%1$s imported</string>
+    <string name="msg_cert_import_failed">Import failed: %1$s</string>
+    <string name="msg_cert_deleted">%1$s deleted</string>
+    <string name="msg_cert_delete_failed">Delete failed: %1$s</string>
+    <string name="msg_forward_deleted">Forward deleted</string>
+    <string name="msg_notification_denied">Notifications are disabled. The service will run, but its status will not be visible in the notification shade.</string>
+
+    <string name="notification_channel_status">Service status</string>
+    <string name="notification_channel_status_description">Ongoing local forwarding status</string>
+    <string name="notification_channel_errors">Service errors</string>
+    <string name="notification_channel_errors_description">Errors that stop local forwarding</string>
+    <string name="notification_title">gogogo local forwarding</string>
+    <string name="notification_error_title">gogogo stopped</string>
+    <string name="notification_action_stop">Stop</string>
+    <string name="notification_state_starting">Starting local forwarding</string>
+    <string name="notification_state_listening">Local ports are listening; connecting to relay</string>
+    <string name="notification_state_connected">Connected to relay · %1$d forward(s)</string>
+    <string name="notification_state_reconnecting">Reconnecting to relay</string>
+    <string name="notification_state_stopping">Stopping</string>
+    <string name="notification_state_error">Local forwarding stopped</string>
+    <string name="notification_state_stopped">Stopped</string>
+
+    <string name="list_separator">", "</string>
+
+    <string name="error_relay_required">Enter the relay address</string>
+    <string name="error_relay_whitespace">The relay address cannot contain spaces</string>
+    <string name="error_relay_scheme">Enter only a hostname or IP address, without a scheme or path</string>
+    <string name="error_relay_ipv6_brackets">The IPv6 address brackets are incomplete</string>
+    <string name="error_relay_port_in_host">Enter only a hostname or IP address; set the port separately</string>
+    <string name="error_relay_port_range">The relay port must be between 1 and 65535</string>
+    <string name="error_server_name_invalid">The relay TLS name cannot contain spaces or slashes</string>
+    <string name="error_client_name_required">Enter the client name</string>
+    <string name="error_client_name_invalid">Use lowercase letters, digits, and hyphens; do not start with a hyphen; at most 63 characters</string>
+    <string name="error_forwards_required">Add at least one local forward</string>
+    <string name="error_forward_port_range">Forward %1$d: the local port must be between 1024 and 65535</string>
+    <string name="error_forward_port_duplicate">Forward %1$d: local port %2$d is already used</string>
+    <string name="error_forward_target_client_invalid">Forward %1$d: the target client name is invalid</string>
+    <string name="error_forward_target_service_invalid">Forward %1$d: the service name is invalid</string>
+
+    <string name="settings_error_port_numeric">The relay port must be a number</string>
+    <string name="forwards_error_port_range">The local port must be between 1024 and 65535</string>
+    <string name="forwards_error_port_in_use">Local port %1$d is already used by another forward</string>
+    <string name="forwards_error_target_client">The target client name is invalid</string>
+    <string name="forwards_error_target_service">The service name is invalid</string>
+
+    <string name="cert_error_unreadable">Unable to read the selected file</string>
+    <string name="cert_error_empty">The selected file is empty</string>
+    <string name="cert_error_too_large">The file is too large; certificates and keys must be 2 MB or smaller</string>
+    <string name="cert_error_is_ca">This is a CA certificate; it cannot be used as a client certificate</string>
+    <string name="cert_error_not_ca">This is not a CA certificate</string>
+    <string name="cert_error_unparsable">The certificate could not be parsed</string>
+    <string name="cert_error_key_unparsable">The private key could not be parsed</string>
+    <string name="cert_error_not_pem_cert">Not a PEM certificate (missing BEGIN CERTIFICATE)</string>
+    <string name="cert_error_not_pem_key">Not a PEM private key (missing BEGIN PRIVATE KEY)</string>
+
+    <string name="engine_resolving">Resolving the relay address</string>
+    <string name="engine_starting_cli">Starting the CLI</string>
+    <string name="engine_cli_started">CLI started; listening on local ports</string>
+    <string name="engine_stopped">Stopped</string>
+    <string name="engine_stopping">Stopping</string>
+    <string name="engine_exited_restarting">CLI exited (code %1$d); restarting</string>
+    <string name="engine_exited_countdown">CLI exited (code %1$d); restarting in %2$d s</string>
+    <string name="engine_restart_given_up">The CLI keeps exiting; automatic restart is disabled. Check the logs.</string>
+    <string name="engine_resolve_failed">Unable to resolve the relay address: %1$s</string>
+    <string name="engine_exec_failed">Unable to run the CLI: %1$s</string>
+    <string name="engine_listening_connecting">Local ports are listening; connecting to relay</string>
+    <string name="engine_connected">Connected to relay</string>
+    <string name="engine_relay_failed">Unable to connect to relay; retrying</string>
+    <string name="engine_relay_lost">Relay connection lost; reconnecting</string>
+    <string name="engine_error_missing_certs">Missing certificate files: %1$s</string>
+    <string name="engine_error_cert_read">Unable to read certificates: %1$s</string>
+    <string name="engine_error_client_cert_unavailable">The client certificate is unavailable</string>
+    <string name="engine_error_client_cert_is_ca">The client certificate cannot be a CA certificate</string>
+    <string name="engine_error_client_name_cn">The client name must match the certificate CN: %1$s</string>
+    <string name="engine_error_cn_missing">(certificate has no CN)</string>
+    <string name="engine_error_client_cert_expired">The client certificate is not within its validity period</string>
+    <string name="engine_error_ca_unavailable">The CA certificate is unavailable</string>
+    <string name="engine_error_ca_not_ca">The CA file is not a CA certificate</string>
+    <string name="engine_error_ca_expired">The CA certificate is not within its validity period</string>
+    <string name="engine_error_key_unavailable">The client private key is unavailable</string>
+    <string name="engine_error_no_address">No addresses were resolved</string>
+
+    <string name="diagnostics_run_failed">Version check failed: %1$s</string>
+    <string name="diagnostics_binary_missing">missing: %1$s</string>
+    <string name="diagnostics_binary_not_executable">not executable: %1$s</string>
+    <string name="diagnostics_resolve_failed">Resolution failed: %1$s</string>
+</resources>

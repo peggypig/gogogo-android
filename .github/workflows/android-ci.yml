@@ -1,0 +1,71 @@
+name: Android CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  debug:
+    name: Build debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GOGOGO_CORE_REF: v0.1.1
+
+    steps:
+      - name: Check out the Android repository
+        uses: actions/checkout@v4
+
+      - name: Check out the core CLI
+        uses: actions/checkout@v4
+        with:
+          repository: peggypig/gogogo
+          ref: v0.1.1
+          path: core
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          cache-dependency-path: core/go.sum
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --install \
+            "platforms;android-36" \
+            "build-tools;36.0.0" \
+            "platform-tools"
+
+      - name: Build the bundled CLI
+        env:
+          GOGOGO_CORE_DIR: ${{ github.workspace }}/core
+        run: bash scripts/build-core.sh
+
+      - name: Build the debug APK
+        run: ./gradlew --no-daemon :app:assembleDebug
+
+      - name: Upload the debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: gogogo-android-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

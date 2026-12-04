@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">gogogo</string>
+
+    <string name="nav_home">主页</string>
+    <string name="nav_forwards">转发</string>
+    <string name="nav_logs">日志</string>
+    <string name="nav_settings">设置</string>
+
+    <string name="state_stopped">已停止</string>
+    <string name="state_starting">正在启动</string>
+    <string name="state_listening">正在监听</string>
+    <string name="state_connected">已连接</string>
+    <string name="state_reconnecting">正在重连</string>
+    <string name="state_stopping">正在停止</string>
+    <string name="state_error">错误</string>
+
+    <string name="home_relay">中继</string>
+    <string name="home_server_name">TLS 名称</string>
+    <string name="home_client_name">客户端名称</string>
+    <string name="home_resolved_ip">解析地址</string>
+    <string name="home_pid">PID</string>
+    <string name="home_last_exit">上次退出码</string>
+    <string name="home_forwards_title">本地转发（%1$d）</string>
+    <string name="home_stop">停止</string>
+    <string name="home_start">启动</string>
+    <string name="home_checklist_title">就绪状态</string>
+    <string name="home_check_connection">已配置中继和客户端名称</string>
+    <string name="home_check_certificates_ok">证书已就绪</string>
+    <string name="home_check_certificates_missing">证书缺失或无效</string>
+    <string name="home_check_forwards">本地转发：%1$d</string>
+    <string name="home_open_settings">打开设置</string>
+    <string name="home_open_forwards">打开转发</string>
+    <string name="value_not_set">未设置</string>
+    <string name="value_yes">是</string>
+    <string name="value_no">否</string>
+
+    <string name="forwards_title">本地转发</string>
+    <string name="forwards_subtitle">127.0.0.1:端口 = 客户端/服务</string>
+    <string name="forwards_add">添加</string>
+    <string name="forwards_running_notice">更改将在服务重启后生效。</string>
+    <string name="forwards_empty_title">暂无本地转发</string>
+    <string name="forwards_empty_body">添加一条规则，例如 127.0.0.1:8080 → home/web。</string>
+    <string name="forwards_edit">编辑</string>
+    <string name="forwards_delete">删除</string>
+    <string name="forwards_target_hint">目标是客户端名称和服务名称，不是 IP 地址。</string>
+    <string name="forwards_dialog_add_title">添加转发</string>
+    <string name="forwards_dialog_edit_title">编辑转发</string>
+    <string name="forwards_local_port">本地端口</string>
+    <string name="forwards_local_port_hint">1024–65535，监听 127.0.0.1</string>
+    <string name="forwards_target_client">目标客户端</string>
+    <string name="forwards_target_client_hint">提供该服务的客户端名称</string>
+    <string name="forwards_target_service">目标服务</string>
+    <string name="forwards_target_service_hint">目标客户端上的服务名称</string>
+    <string name="action_save">保存</string>
+    <string name="action_cancel">取消</string>
+
+    <string name="logs_title">日志</string>
+    <string name="logs_count">内存中有 %1$d 条</string>
+    <string name="logs_copy">复制</string>
+    <string name="logs_share">分享</string>
+    <string name="logs_filter_all">全部</string>
+    <string name="logs_empty">暂无日志。启动服务后即可查看中继和转发事件。</string>
+    <string name="logs_clear">清空日志</string>
+    <string name="logs_cleared">日志已清空</string>
+    <string name="logs_copied">日志已复制到剪贴板</string>
+    <string name="logs_share_empty">暂无可分享的日志</string>
+    <string name="logs_share_title">gogogo 日志</string>
+
+    <string name="settings_connection_title">中继连接</string>
+    <string name="settings_connection_subtitle">中继地址由 Android 解析；CLI 接收 IP 地址。</string>
+    <string name="settings_relay_host">中继主机</string>
+    <string name="settings_relay_host_hint">主机名或 IP 地址，不含端口</string>
+    <string name="settings_relay_port">中继端口</string>
+    <string name="settings_server_name">中继 TLS 名称</string>
+    <string name="settings_server_name_hint">中继证书名称。留空则使用中继主机名。</string>
+    <string name="settings_client_name">客户端名称</string>
+    <string name="settings_client_name_hint">必须与客户端证书中的 CN 一致。</string>
+    <string name="settings_direct_title">允许直连</string>
+    <string name="settings_direct_summary">关闭时流量始终经过中继。重启后生效。</string>
+    <string name="settings_save_connection">保存连接</string>
+    <string name="settings_restart_hint">停止并重新启动服务后，更改才会生效。</string>
+    <string name="settings_certificates_title">证书</string>
+    <string name="settings_certificates_subtitle">存储在应用私有目录中。已禁用备份和设备迁移。</string>
+    <string name="cert_client_cert">客户端证书</string>
+    <string name="cert_client_key">客户端私钥</string>
+    <string name="cert_ca">CA 证书</string>
+    <string name="cert_import">导入</string>
+    <string name="cert_delete">删除</string>
+    <string name="cert_error">无法读取：%1$s</string>
+    <string name="cert_expired">已于 %1$s 过期</string>
+    <string name="cert_valid_until">有效期至 %1$s</string>
+    <string name="cert_fingerprint">SHA-256 %1$s</string>
+    <string name="cert_key_format">格式：%1$s</string>
+    <string name="cert_not_imported">未导入</string>
+    <string name="settings_diagnostics_title">诊断</string>
+    <string name="settings_diagnostics_subtitle">检查内置 CLI 和中继解析。</string>
+    <string name="diagnostics_binary">二进制文件</string>
+    <string name="diagnostics_exists">存在</string>
+    <string name="diagnostics_executable">可执行</string>
+    <string name="diagnostics_app_version">应用</string>
+    <string name="diagnostics_run_version">运行版本</string>
+    <string name="diagnostics_resolve_relay">解析中继</string>
+    <string name="diagnostics_battery_settings">电池优化设置</string>
+    <string name="diagnostics_relay_empty">中继主机为空。</string>
+    <string name="settings_about_body">gogogo Android 只执行本地端口转发。它不会创建 VPN、TUN 设备、SOCKS 代理或 UDP 转发。内置 CLI 由开源项目 gogogo 构建。</string>
+
+    <string name="msg_config_saved">配置已保存</string>
+    <string name="msg_start_failed">无法启动服务：%1$s</string>
+    <string name="msg_stop_failed">无法停止服务：%1$s</string>
+    <string name="msg_cert_imported">已导入%1$s</string>
+    <string name="msg_cert_import_failed">导入失败：%1$s</string>
+    <string name="msg_cert_deleted">已删除%1$s</string>
+    <string name="msg_cert_delete_failed">删除失败：%1$s</string>
+    <string name="msg_forward_deleted">转发已删除</string>
+    <string name="msg_notification_denied">通知已禁用。服务仍会运行，但状态不会显示在通知栏中。</string>
+
+    <string name="notification_channel_status">服务状态</string>
+    <string name="notification_channel_status_description">持续本地转发状态</string>
+    <string name="notification_channel_errors">服务错误</string>
+    <string name="notification_channel_errors_description">导致本地转发停止的错误</string>
+    <string name="notification_title">gogogo 本地转发</string>
+    <string name="notification_error_title">gogogo 已停止</string>
+    <string name="notification_action_stop">停止</string>
+    <string name="notification_state_starting">正在启动本地转发</string>
+    <string name="notification_state_listening">本地端口正在监听；正在连接中继</string>
+    <string name="notification_state_connected">已连接中继 · %1$d 条转发</string>
+    <string name="notification_state_reconnecting">正在重新连接中继</string>
+    <string name="notification_state_stopping">正在停止</string>
+    <string name="notification_state_error">本地转发已停止</string>
+    <string name="notification_state_stopped">已停止</string>
+
+    <string name="list_separator">"、"</string>
+
+    <string name="error_relay_required">请填写中继地址</string>
+    <string name="error_relay_whitespace">中继地址不能包含空格</string>
+    <string name="error_relay_scheme">只填写主机名或 IP 地址，不要带协议和路径</string>
+    <string name="error_relay_ipv6_brackets">IPv6 地址的方括号不完整</string>
+    <string name="error_relay_port_in_host">只填写主机名或 IP 地址，端口请单独填写</string>
+    <string name="error_relay_port_range">中继端口必须在 1 到 65535 之间</string>
+    <string name="error_server_name_invalid">中继 TLS 名称不能包含空格或斜杠</string>
+    <string name="error_client_name_required">请填写客户端名称</string>
+    <string name="error_client_name_invalid">只能使用小写字母、数字和连字符；不能以连字符开头；最长 63 个字符</string>
+    <string name="error_forwards_required">至少添加一条本地转发</string>
+    <string name="error_forward_port_range">第 %1$d 条转发：本地端口必须在 1024 到 65535 之间</string>
+    <string name="error_forward_port_duplicate">第 %1$d 条转发：本地端口 %2$d 已被占用</string>
+    <string name="error_forward_target_client_invalid">第 %1$d 条转发：目标客户端名称格式不正确</string>
+    <string name="error_forward_target_service_invalid">第 %1$d 条转发：服务名称格式不正确</string>
+
+    <string name="settings_error_port_numeric">中继端口必须是数字</string>
+    <string name="forwards_error_port_range">本地端口必须在 1024 到 65535 之间</string>
+    <string name="forwards_error_port_in_use">本地端口 %1$d 已被其他转发占用</string>
+    <string name="forwards_error_target_client">目标客户端名称格式不正确</string>
+    <string name="forwards_error_target_service">服务名称格式不正确</string>
+
+    <string name="cert_error_unreadable">无法读取所选文件</string>
+    <string name="cert_error_empty">所选文件为空</string>
+    <string name="cert_error_too_large">文件过大；证书和私钥不能超过 2 MB</string>
+    <string name="cert_error_is_ca">这是 CA 证书，不能作为客户端证书</string>
+    <string name="cert_error_not_ca">这不是 CA 证书</string>
+    <string name="cert_error_unparsable">证书无法解析</string>
+    <string name="cert_error_key_unparsable">私钥无法解析</string>
+    <string name="cert_error_not_pem_cert">不是 PEM 证书（缺少 BEGIN CERTIFICATE）</string>
+    <string name="cert_error_not_pem_key">不是 PEM 私钥（缺少 BEGIN PRIVATE KEY）</string>
+
+    <string name="engine_resolving">正在解析中继地址</string>
+    <string name="engine_starting_cli">正在启动 CLI</string>
+    <string name="engine_cli_started">CLI 已启动；正在监听本地端口</string>
+    <string name="engine_stopped">已停止</string>
+    <string name="engine_stopping">正在停止</string>
+    <string name="engine_exited_restarting">CLI 已退出（代码 %1$d），正在重启</string>
+    <string name="engine_exited_countdown">CLI 已退出（代码 %1$d），将在 %2$d 秒后重启</string>
+    <string name="engine_restart_given_up">CLI 连续退出，已停止自动重启。请查看日志。</string>
+    <string name="engine_resolve_failed">无法解析中继地址：%1$s</string>
+    <string name="engine_exec_failed">无法执行 CLI：%1$s</string>
+    <string name="engine_listening_connecting">本地端口已监听；正在连接中继</string>
+    <string name="engine_connected">已连接中继</string>
+    <string name="engine_relay_failed">连接中继失败；正在重试</string>
+    <string name="engine_relay_lost">中继连接断开；正在重连</string>
+    <string name="engine_error_missing_certs">缺少证书文件：%1$s</string>
+    <string name="engine_error_cert_read">证书读取失败：%1$s</string>
+    <string name="engine_error_client_cert_unavailable">客户端证书不可用</string>
+    <string name="engine_error_client_cert_is_ca">客户端证书不能是 CA 证书</string>
+    <string name="engine_error_client_name_cn">客户端名称必须等于证书 CN：%1$s</string>
+    <string name="engine_error_cn_missing">（证书没有 CN）</string>
+    <string name="engine_error_client_cert_expired">客户端证书不在有效期内</string>
+    <string name="engine_error_ca_unavailable">CA 证书不可用</string>
+    <string name="engine_error_ca_not_ca">CA 文件不是 CA 证书</string>
+    <string name="engine_error_ca_expired">CA 证书不在有效期内</string>
+    <string name="engine_error_key_unavailable">客户端私钥不可用</string>
+    <string name="engine_error_no_address">没有解析结果</string>
+
+    <string name="diagnostics_run_failed">版本检查失败：%1$s</string>
+    <string name="diagnostics_binary_missing">缺少：%1$s</string>
+    <string name="diagnostics_binary_not_executable">不可执行：%1$s</string>
+    <string name="diagnostics_resolve_failed">解析失败：%1$s</string>
+</resources>
