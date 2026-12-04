@@ -10,6 +10,7 @@ import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -53,6 +54,7 @@ fun MainScreen(viewModel: MainViewModel) {
     val tabs = listOf(
         Tab(R.string.nav_home, Icons.Default.Home),
         Tab(R.string.nav_forwards, Icons.AutoMirrored.Filled.List),
+        Tab(R.string.nav_exposes, Icons.Default.Share),
         Tab(R.string.nav_logs, Icons.Default.Info),
         Tab(R.string.nav_settings, Icons.Default.Settings),
     )
@@ -117,8 +119,9 @@ fun MainScreen(viewModel: MainViewModel) {
                 certSnapshot = certSnapshot,
                 onStart = startEngine,
                 onStop = viewModel::stopEngine,
-                onOpenSettings = { selectedTab = 3 },
+                onOpenSettings = { selectedTab = 4 },
                 onOpenForwards = { selectedTab = 1 },
+                onOpenExposes = { selectedTab = 2 },
             )
 
             1 -> ForwardsScreen(
@@ -129,7 +132,16 @@ fun MainScreen(viewModel: MainViewModel) {
                 onMessage = showMessage,
             )
 
-            2 -> LogsScreen(
+            2 -> ExposesScreen(
+                modifier = modifier,
+                config = config,
+                status = status,
+                onSaveExposes = viewModel::saveExposes,
+                onSaveAllowClients = viewModel::saveAllowClients,
+                onMessage = showMessage,
+            )
+
+            3 -> LogsScreen(
                 modifier = modifier,
                 logs = logs,
                 logFile = viewModel.logFile(),

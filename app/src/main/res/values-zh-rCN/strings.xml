@@ -103,7 +103,7 @@
     <string name="diagnostics_resolve_relay">解析中继</string>
     <string name="diagnostics_battery_settings">电池优化设置</string>
     <string name="diagnostics_relay_empty">中继主机为空。</string>
-    <string name="settings_about_body">gogogo Android 只执行本地端口转发。它不会创建 VPN、TUN 设备、SOCKS 代理或 UDP 转发。内置 CLI 由开源项目 gogogo 构建。</string>
+    <string name="settings_about_body">gogogo Android 执行本地端口转发，并通过中继暴露手机上的服务。它不会创建 VPN、TUN 设备、SOCKS 代理或 UDP 转发。内置 CLI 由开源项目 gogogo 构建。</string>
 
     <string name="msg_config_saved">配置已保存</string>
     <string name="msg_start_failed">无法启动服务：%1$s</string>
@@ -124,7 +124,7 @@
     <string name="notification_action_stop">停止</string>
     <string name="notification_state_starting">正在启动本地转发</string>
     <string name="notification_state_listening">本地端口正在监听；正在连接中继</string>
-    <string name="notification_state_connected">已连接中继 · %1$d 条转发</string>
+    <string name="notification_state_connected">已连接中继 · %1$d 条转发，%2$d 个暴露服务</string>
     <string name="notification_state_reconnecting">正在重新连接中继</string>
     <string name="notification_state_stopping">正在停止</string>
     <string name="notification_state_error">本地转发已停止</string>
@@ -165,7 +165,7 @@
 
     <string name="engine_resolving">正在解析中继地址</string>
     <string name="engine_starting_cli">正在启动 CLI</string>
-    <string name="engine_cli_started">CLI 已启动；正在监听本地端口</string>
+    <string name="engine_cli_started">CLI 已启动；正在等待中继连接</string>
     <string name="engine_stopped">已停止</string>
     <string name="engine_stopping">正在停止</string>
     <string name="engine_exited_restarting">CLI 已退出（代码 %1$d），正在重启</string>
@@ -194,4 +194,47 @@
     <string name="diagnostics_binary_missing">缺少：%1$s</string>
     <string name="diagnostics_binary_not_executable">不可执行：%1$s</string>
     <string name="diagnostics_resolve_failed">解析失败：%1$s</string>
+    <string name="nav_exposes">暴露</string>
+    <string name="home_exposes_title">暴露服务（%1$d）</string>
+    <string name="home_check_rules">隧道规则：%1$d 条转发，%2$d 个暴露服务</string>
+    <string name="home_open_exposes">打开暴露服务</string>
+    <string name="exposes_title">暴露服务</string>
+    <string name="exposes_subtitle">名称 = 主机:端口 · 其他客户端通过 客户端名/名称 访问</string>
+    <string name="exposes_add">添加</string>
+    <string name="exposes_running_notice">修改后需重启服务生效。</string>
+    <string name="exposes_empty_title">暂无暴露服务</string>
+    <string name="exposes_empty_body">把手机上的服务暴露出去，例如 sshd = 127.0.0.1:8022。其他客户端即可转发 127.0.0.1:2322 → android/sshd。</string>
+    <string name="exposes_edit">编辑</string>
+    <string name="exposes_delete">删除</string>
+    <string name="exposes_target_hint">主机和端口在手机上解析；其他客户端使用你的客户端名称和此服务名连接。</string>
+    <string name="exposes_dialog_add_title">暴露服务</string>
+    <string name="exposes_dialog_edit_title">编辑暴露服务</string>
+    <string name="exposes_service_name">服务名称</string>
+    <string name="exposes_service_name_hint">字母、数字、点、下划线、连字符，例如 sshd</string>
+    <string name="exposes_host">本地主机</string>
+    <string name="exposes_host_hint">手机可访问的主机或 IP，例如 127.0.0.1</string>
+    <string name="exposes_port">本地端口</string>
+    <string name="exposes_port_hint">1–65535；Termux sshd 默认 8022</string>
+    <string name="exposes_mode">模式</string>
+    <string name="exposes_error_service">服务名称无效</string>
+    <string name="exposes_error_service_in_use">服务 %1$s 已经暴露</string>
+    <string name="exposes_error_host">请输入不含空格或斜杠的主机</string>
+    <string name="exposes_error_port">本地端口必须在 1 到 65535 之间</string>
+    <string name="allow_clients_title">允许的客户端</string>
+    <string name="allow_clients_any">任何已认证客户端</string>
+    <string name="allow_clients_edit">编辑</string>
+    <string name="allow_clients_dialog_title">允许的客户端</string>
+    <string name="allow_clients_hint">用逗号或空格分隔客户端名称，例如 mac, linux。留空则允许同一 CA 签发的所有客户端。</string>
+    <string name="allow_clients_error">客户端名称无效：%1$s</string>
+    <string name="allow_clients_duplicate">客户端名称重复：%1$s</string>
+    <string name="msg_expose_deleted">暴露服务已删除</string>
+    <string name="msg_allow_clients_saved">允许的客户端已保存</string>
+    <string name="error_rules_required">请至少添加一条本地转发或暴露服务</string>
+    <string name="error_expose_service_invalid">第 %1$d 条暴露：服务名称无效</string>
+    <string name="error_expose_service_duplicate">第 %1$d 条暴露：服务 %2$s 已经暴露</string>
+    <string name="error_expose_host_invalid">第 %1$d 条暴露：本地主机无效</string>
+    <string name="error_expose_port_range">第 %1$d 条暴露：本地端口必须在 1 到 65535 之间</string>
+    <string name="error_expose_mode_invalid">第 %1$d 条暴露：模式无效</string>
+    <string name="error_allow_client_invalid">第 %1$d 个允许客户端：名称无效</string>
+    <string name="error_allow_client_duplicate">第 %1$d 个允许客户端：%2$s 重复</string>
 </resources>

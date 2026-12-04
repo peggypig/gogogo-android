@@ -4,6 +4,7 @@
 
     <string name="nav_home">Home</string>
     <string name="nav_forwards">Forwards</string>
+    <string name="nav_exposes">Expose</string>
     <string name="nav_logs">Logs</string>
     <string name="nav_settings">Settings</string>
 
@@ -22,15 +23,17 @@
     <string name="home_pid">PID</string>
     <string name="home_last_exit">Last exit</string>
     <string name="home_forwards_title">Local forwards (%1$d)</string>
+    <string name="home_exposes_title">Exposed services (%1$d)</string>
     <string name="home_stop">Stop</string>
     <string name="home_start">Start</string>
     <string name="home_checklist_title">Readiness</string>
     <string name="home_check_connection">Relay and client name configured</string>
     <string name="home_check_certificates_ok">Certificates ready</string>
     <string name="home_check_certificates_missing">Certificates are missing or invalid</string>
-    <string name="home_check_forwards">Local forwards: %1$d</string>
+    <string name="home_check_rules">Tunnel rules: %1$d forward(s), %2$d exposed service(s)</string>
     <string name="home_open_settings">Open settings</string>
     <string name="home_open_forwards">Open forwards</string>
+    <string name="home_open_exposes">Open exposed services</string>
     <string name="value_not_set">Not set</string>
     <string name="value_yes">Yes</string>
     <string name="value_no">No</string>
@@ -54,6 +57,39 @@
     <string name="forwards_target_service_hint">Service name on the target client</string>
     <string name="action_save">Save</string>
     <string name="action_cancel">Cancel</string>
+
+    <string name="exposes_title">Exposed services</string>
+    <string name="exposes_subtitle">name = host:port · other clients reach them as client/name</string>
+    <string name="exposes_add">Add</string>
+    <string name="exposes_running_notice">Changes take effect after the service is restarted.</string>
+    <string name="exposes_empty_title">No exposed services</string>
+    <string name="exposes_empty_body">Expose a service running on this phone, for example sshd = 127.0.0.1:8022. Another client then forwards 127.0.0.1:2322 → android/sshd.</string>
+    <string name="exposes_edit">Edit</string>
+    <string name="exposes_delete">Delete</string>
+    <string name="exposes_target_hint">The host and port are resolved on this phone. Other clients connect using your client name and this service name.</string>
+    <string name="exposes_dialog_add_title">Expose service</string>
+    <string name="exposes_dialog_edit_title">Edit exposed service</string>
+    <string name="exposes_service_name">Service name</string>
+    <string name="exposes_service_name_hint">Letters, digits, dot, underscore, hyphen; e.g. sshd</string>
+    <string name="exposes_host">Local host</string>
+    <string name="exposes_host_hint">Host or IP reachable from this phone, e.g. 127.0.0.1</string>
+    <string name="exposes_port">Local port</string>
+    <string name="exposes_port_hint">1–65535; Termux sshd uses 8022</string>
+    <string name="exposes_mode">Mode</string>
+    <string name="exposes_error_service">The service name is invalid</string>
+    <string name="exposes_error_service_in_use">Service %1$s is already exposed</string>
+    <string name="exposes_error_host">Enter a host without spaces or slashes</string>
+    <string name="exposes_error_port">The local port must be between 1 and 65535</string>
+
+    <string name="allow_clients_title">Allowed clients</string>
+    <string name="allow_clients_any">Any authenticated client</string>
+    <string name="allow_clients_edit">Edit</string>
+    <string name="allow_clients_dialog_title">Allowed clients</string>
+    <string name="allow_clients_hint">Comma- or space-separated client names, e.g. mac, linux. Leave empty to allow every client signed by the same CA.</string>
+    <string name="allow_clients_error">Invalid client name: %1$s</string>
+    <string name="allow_clients_duplicate">Duplicate client name: %1$s</string>
+    <string name="msg_expose_deleted">Exposed service deleted</string>
+    <string name="msg_allow_clients_saved">Allowed clients saved</string>
 
     <string name="logs_title">Logs</string>
     <string name="logs_count">%1$d entries in memory</string>
@@ -103,7 +139,7 @@
     <string name="diagnostics_resolve_relay">Resolve relay</string>
     <string name="diagnostics_battery_settings">Battery optimization settings</string>
     <string name="diagnostics_relay_empty">Relay host is empty.</string>
-    <string name="settings_about_body">gogogo Android only performs local port forwarding. It does not create a VPN, TUN device, SOCKS proxy, or UDP forward. The bundled CLI is built from the open-source gogogo project.</string>
+    <string name="settings_about_body">gogogo Android runs local port forwards and exposes local services through the relay. It does not create a VPN, TUN device, SOCKS proxy, or UDP forward. The bundled CLI is built from the open-source gogogo project.</string>
 
     <string name="msg_config_saved">Configuration saved</string>
     <string name="msg_start_failed">Unable to start service: %1$s</string>
@@ -124,7 +160,7 @@
     <string name="notification_action_stop">Stop</string>
     <string name="notification_state_starting">Starting local forwarding</string>
     <string name="notification_state_listening">Local ports are listening; connecting to relay</string>
-    <string name="notification_state_connected">Connected to relay · %1$d forward(s)</string>
+    <string name="notification_state_connected">Connected to relay · %1$d forward(s), %2$d exposed service(s)</string>
     <string name="notification_state_reconnecting">Reconnecting to relay</string>
     <string name="notification_state_stopping">Stopping</string>
     <string name="notification_state_error">Local forwarding stopped</string>
@@ -142,10 +178,18 @@
     <string name="error_client_name_required">Enter the client name</string>
     <string name="error_client_name_invalid">Use lowercase letters, digits, and hyphens; do not start with a hyphen; at most 63 characters</string>
     <string name="error_forwards_required">Add at least one local forward</string>
+    <string name="error_rules_required">Add at least one local forward or exposed service</string>
     <string name="error_forward_port_range">Forward %1$d: the local port must be between 1024 and 65535</string>
     <string name="error_forward_port_duplicate">Forward %1$d: local port %2$d is already used</string>
     <string name="error_forward_target_client_invalid">Forward %1$d: the target client name is invalid</string>
     <string name="error_forward_target_service_invalid">Forward %1$d: the service name is invalid</string>
+    <string name="error_expose_service_invalid">Expose %1$d: the service name is invalid</string>
+    <string name="error_expose_service_duplicate">Expose %1$d: service %2$s is already exposed</string>
+    <string name="error_expose_host_invalid">Expose %1$d: the local host is invalid</string>
+    <string name="error_expose_port_range">Expose %1$d: the local port must be between 1 and 65535</string>
+    <string name="error_expose_mode_invalid">Expose %1$d: the mode is invalid</string>
+    <string name="error_allow_client_invalid">Allowed client %1$d: the client name is invalid</string>
+    <string name="error_allow_client_duplicate">Allowed client %1$d: %2$s is listed twice</string>
 
     <string name="settings_error_port_numeric">The relay port must be a number</string>
     <string name="forwards_error_port_range">The local port must be between 1024 and 65535</string>
@@ -165,7 +209,7 @@
 
     <string name="engine_resolving">Resolving the relay address</string>
     <string name="engine_starting_cli">Starting the CLI</string>
-    <string name="engine_cli_started">CLI started; listening on local ports</string>
+    <string name="engine_cli_started">CLI started; waiting for the relay connection</string>
     <string name="engine_stopped">Stopped</string>
     <string name="engine_stopping">Stopping</string>
     <string name="engine_exited_restarting">CLI exited (code %1$d); restarting</string>
